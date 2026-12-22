@@ -113,7 +113,9 @@ main.bm{max-width:980px;margin:0 auto;padding:14px 12px 60px}
 #heel{position:fixed;inset:0;z-index:40;background:var(--tafel);display:none;flex-direction:column}
 #heel.open{display:flex}
 #heel .balk{display:flex;gap:8px;padding:10px 12px;background:rgba(23,35,32,.97);align-items:center}
-#heel .balk span{font:400 13px var(--tik);color:#cfd6cf;margin-right:auto}
+#heel .balk span{font:400 13px/1.3 var(--tik);color:#cfd6cf;margin-right:auto;flex:1 1 0;min-width:0}
+#heel .balk button,#heel .balk #boomknop{flex:0 0 auto}
+#heel #b-dicht{font:700 26px/1 var(--kop);padding:6px 14px;background:var(--rood);color:#fff}
 #heel .balk button{border:0;background:var(--papier);color:var(--inkt);font:700 15px var(--tik);padding:9px 13px;min-width:44px}
 #heel .boomvak{flex:1;height:auto;border:0}
 @media(max-width:560px){.laag.g4 .pk{min-height:84px;padding:7px 6px}}
@@ -125,10 +127,10 @@ main.bm{max-width:980px;margin:0 auto;padding:14px 12px 60px}
 @media(min-width:900px){main.bm{max-width:1200px}header.bk .rij,.zoek{max-width:1160px}}
 
 </style></head><body>
-<header class="bk"><div class="rij"><a class="terug" href="index.html">&lsaquo; verhaal</a><h1>De stamboom</h1><button id="b-wij">jullie</button><button id="b-heel">hele boom</button></div>
+<header class="bk"><div class="rij"><a class="terug" href="index.html">&lsaquo; verhaal</a><h1>De stamboom</h1><button id="b-wij">wij</button><button id="b-heel">hele boom</button></div>
 <div class="zoek"><input id="zoek" type="search" placeholder="Zoek een naam, bijvoorbeeld Jitske" autocomplete="off"><ul id="zoekuit" hidden></ul></div></header>
 <main class="bm"><div class="pad" id="pad"></div><div id="boomkijk"></div></main>
-<div id="heel"><div class="balk"><span>Sleep of scrol om te schuiven, zoom met de knoppen. Tik op een naam.</span><div id="boomknop" style="display:flex;gap:8px"><button data-z="in">+</button><button data-z="uit">&minus;</button><button data-z="alles">alles</button></div><button id="b-dicht">sluiten</button></div>
+<div id="heel"><div class="balk"><span>Sleep of scrol om te schuiven, zoom met de knoppen. Tik op een naam.</span><div id="boomknop" style="display:flex;gap:8px"><button data-z="in">+</button><button data-z="uit">&minus;</button><button data-z="alles">alles</button></div><button id="b-dicht" aria-label="sluiten" title="sluiten">&times;</button></div>
 <div class="boomvak" id="boomvak"><div class="boomin" id="boomin"></div></div><div id="boomdetail" hidden></div></div>
 
 <script>
@@ -153,7 +155,7 @@ function schema(n){
 function toon(id, zonderHash){
   const n = van[id] || van.wij, P = ouders[n.id] || [], GP = [0,1].map(i => P[i] ? (ouders[P[i].id] || []) : []);
   let pad = [], x = n; while (x) { pad.unshift(x); x = van[x.c]; }
-  $("pad").innerHTML = pad.map(p=>'<button data-id="'+e(p.id)+'">'+e(p.n.split(" ")[0]==="Eelco,"?"jullie":p.n)+'</button>').join("");
+  $("pad").innerHTML = pad.map(p=>'<button data-id="'+e(p.id)+'">'+e(p.n.split(" ")[0]==="Eelco,"?"wij":p.n)+'</button>').join("");
   let h = "";
   if (window.innerWidth >= 900) h = schema(n); else {
   if (GP[0].length || GP[1].length) h += '<div class="lab">de ouders van de ouders</div><div class="laag g4">'+[GP[0][0],GP[0][1],GP[1][0],GP[1][1]].map(kaart).join("")+'</div>';
@@ -162,7 +164,7 @@ function toon(id, zonderHash){
   }
   h += '<div class="kern '+n.k+'"><h2>'+e(n.n)+'</h2><div class="meta">'+e([jaren(n), n.g||n.o ? n.p : "", n.b].filter(Boolean).join(", "))+'</div>'+
     (n.z?'':'<div class="nb">deze stap is niet met een akte bewezen</div>')+(n.v?'<p>'+e(n.v)+'</p>':'')+'</div>';
-  if (van[n.c]) h += '<button class="naarkind" data-id="'+e(n.c)+'">&darr; naar '+e(van[n.c].id==="wij"?"jullie":van[n.c].n)+'</button>';
+  if (van[n.c]) h += '<button class="naarkind" data-id="'+e(n.c)+'">&darr; naar '+e(van[n.c].id==="wij"?"ons":van[n.c].n)+'</button>';
   $("boomkijk").innerHTML = h; $("pad").scrollLeft = 1e5;
   if (!zonderHash) { try { history.replaceState(null, "", "#"+n.id); } catch(x){} window.scrollTo(0,0); }
 }
