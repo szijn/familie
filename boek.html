@@ -131,10 +131,11 @@ const menu = document.querySelector("nav.kant"), meet = () => document.documentE
 meet(); window.addEventListener("resize", meet); if (document.fonts) document.fonts.ready.then(meet);
 const naarBlad = () => window.scrollTo(0, $("boek").offsetTop - menu.offsetHeight - $("blader").offsetHeight);
 function toon(p, stil){
-  nu = Math.max(0, Math.min(N, p || 0)); $("boek").innerHTML = (tekst ? lees : scan)(nu);
+  const eerste = tekst ? 1 : 0;   // de leesversie heeft geen kaft, anders lijkt er niets te veranderen
+  nu = Math.max(eerste, Math.min(N, p || 0)); $("kies").options[0].hidden = $("kies").options[0].disabled = tekst; $("boek").innerHTML = (tekst ? lees : scan)(nu);
   $("m-scan").setAttribute("aria-pressed", !tekst); $("m-tekst").setAttribute("aria-pressed", tekst);
   $("min").disabled = tekst ? !mt : smal() ? MS[ms] <= 100 : !ms; $("plus").disabled = tekst ? mt === MT.length - 1 : ms === MS.length - 1;
-  $("terug").disabled = $("terug2").disabled = !nu; $("verder").disabled = $("verder2").disabled = nu >= N; $("kies").value = nu;
+  $("terug").disabled = $("terug2").disabled = nu <= eerste; $("verder").disabled = $("verder2").disabled = nu >= N; $("kies").value = nu;
   if (!stil) { try { history.replaceState(null, "", "#" + nu); } catch (x) {} naarBlad(); $("boek").scrollLeft = 0; }
   [nu + 1, nu + 2, nu - 1].forEach(q => { if (q >= 0 && q <= N && !D.b[q].mist) new Image().src = foto(q); });
 }
