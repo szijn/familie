@@ -6,6 +6,14 @@
 
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
+/* het menu, op alle pagina's hetzelfde */
+nav.kant{position:sticky;top:0;z-index:30;background:rgba(23,35,32,.97);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+nav.kant .wrap{display:flex;gap:10px;align-items:stretch;padding-top:10px}
+nav.kant .tab{flex:1 1 0;min-width:0;border:0;padding:12px 6px 10px;background:#2b3b37;color:#c6d0c9;font:800 22px/1 var(--kop);font-stretch:75%;letter-spacing:.3px;border-radius:3px 3px 0 0;text-align:center;text-decoration:none;white-space:nowrap}
+nav.kant .tab.aan{background:var(--papier);color:var(--inkt)}
+nav.kant .tab small{display:block;font:700 13px/1.2 var(--tik);letter-spacing:0;margin-top:5px;opacity:.85;font-stretch:100%}nav.kant .tab small i{font-style:normal}
+@media(max-width:640px){nav.kant .wrap{gap:4px;padding:6px 6px 0}nav.kant .tab{font-size:18px;font-stretch:66%;padding:10px 2px 8px}nav.kant .tab small{font-size:12px;letter-spacing:-.4px}nav.kant .tab small i{display:none}}
+
 :root{--tafel:#1e2d2a;--tafel2:#172320;--papier:#f5eedc;--vel:#efe6cf;--inkt:#241c14;--zacht:#6f6453;--rood:#d2402b;--blauw:#86bcbd;--licht:#e9e2cf;
 --kop:"Archivo","Arial Narrow",Arial,sans-serif;--tik:"Courier Prime","Courier New",monospace}
 *{box-sizing:border-box}
@@ -20,13 +28,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tik{font-family:var(--tik);font-weight:700;font-size:15px;letter-spacing:.2px}
 .klein{font-size:15px;color:var(--zacht)}
 
-/* schakelaar bovenaan: twee tabkaartjes op de tafel */
-nav.kant{position:sticky;top:0;z-index:30;background:rgba(23,35,32,.96);box-shadow:0 6px 18px rgba(0,0,0,.35)}
-nav.kant .wrap{display:flex;gap:10px;align-items:flex-end;padding-top:10px}
-nav.kant button{flex:1;border:0;padding:12px 8px 10px;background:#2b3b37;color:#b9c4bd;font:800 22px/1 var(--kop);font-stretch:75%;letter-spacing:.3px;border-radius:3px 3px 0 0}
-nav.kant button.aan{background:var(--papier);color:var(--inkt)}
-nav.kant button small{display:block;font:700 12px/1.2 var(--tik);margin-top:5px;opacity:.75;font-stretch:100%}
-nav.kant a.wij{flex:0 0 auto;align-self:center;font:700 14px var(--tik);text-decoration:none;color:var(--blauw);padding:8px 6px}
 main[hidden]{display:none}
 
 /* opening per kant */
@@ -83,10 +84,10 @@ h2{font:800 clamp(40px,8vw,84px)/.95 var(--kop);font-stretch:70%;margin:0 0 12px
 .bn.j{background:#dcebea}.bn.v{outline:3px dashed var(--rood);outline-offset:-3px}.bn.wij{background:var(--inkt);color:var(--papier)}.bn.wij small{color:#b9c4bd}
 .bn.aan{box-shadow:0 0 0 5px var(--rood)}
 body{min-height:100vh}
-header.bk{position:sticky;top:0;z-index:20;background:rgba(23,35,32,.97);box-shadow:0 6px 18px rgba(0,0,0,.35);padding:10px 14px}
+header.bk{position:relative;z-index:20;padding:26px 14px 6px}
 header.bk .rij{display:flex;gap:8px;align-items:center;max-width:980px;margin:0 auto}
 header.bk a.terug{font:700 14px var(--tik);color:var(--blauw);text-decoration:none;white-space:nowrap}
-header.bk h1{font:800 26px/1 var(--kop);font-stretch:72%;margin:0 auto 0 6px;color:var(--papier)}
+header.bk h1{font:800 clamp(38px,8vw,72px)/.95 var(--kop);font-stretch:70%;margin:0 auto 0 0;color:var(--papier)}
 header.bk button,.zoek input{border:0;background:var(--papier);color:var(--inkt);font:700 14px var(--tik);padding:9px 12px}
 .zoek{max-width:980px;margin:10px auto 0;position:relative}
 .zoek input{width:100%;font-weight:400;font-size:16px}
@@ -151,7 +152,8 @@ main.bm{max-width:980px;margin:0 auto;padding:14px 12px 60px}
 .boekkaart{display:flex;gap:22px;align-items:center;max-width:720px;margin:34px 0 0;padding:16px;background:var(--papier);color:var(--inkt);text-decoration:none;transform:rotate(-.6deg);box-shadow:0 16px 34px rgba(0,0,0,.5)}
 .boekkaart img{width:150px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
 </style></head><body>
-<header class="bk"><div class="rij"><a class="terug" href="index.html">&lsaquo; verhaal</a><h1>De stamboom</h1><button id="b-wij">wij</button><button id="b-heel">hele boom</button></div>
+<nav class="kant" aria-label="hoofdmenu"><div class="wrap"><a class="tab" href="index.html#zijnstra">ZIJNSTRA<small><i>de kant van </i>heit</small></a><a class="tab" href="index.html#jagersma">JAGERSMA<small><i>de kant van </i>mem</small></a><a class="tab aan" href="boom.html" aria-current="page">STAMBOOM<small><i>alle </i>voorouders</small></a><a class="tab" href="boek.html">HET BOEK<small>van <i>pake </i>Wobbe</small></a></div></nav>
+<header class="bk"><div class="rij"><h1>De stamboom</h1><button id="b-wij">wij</button><button id="b-heel">hele boom</button></div>
 <div class="zoek"><input id="zoek" type="search" placeholder="Zoek een naam, bijvoorbeeld Jitske" autocomplete="off"><ul id="zoekuit" hidden></ul></div></header>
 <main class="bm"><div class="pad" id="pad"></div><div id="boomkijk"></div></main>
 <div id="heel"><div class="balk"><span>Sleep of scrol om te schuiven, zoom met de knoppen. Tik op een naam.</span><div id="boomknop" style="display:flex;gap:8px"><button data-z="in">+</button><button data-z="uit">&minus;</button><button data-z="alles">alles</button></div><button id="b-dicht" aria-label="sluiten" title="sluiten">&times;</button></div>
