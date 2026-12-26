@@ -75,22 +75,19 @@ article a{color:#1f5f66}article figure{margin:0 0 20px}
 .onderaan{display:flex;justify-content:center;gap:12px;padding-top:8px;padding-bottom:70px}
 @media(max-width:820px){.blader .wrap{flex-wrap:wrap;gap:8px;padding:0 10px}.blader .wrap>.knop{flex:1 1 0;padding:12px 4px;font-size:16px;min-width:0;text-align:center}
  .lees{flex:1 0 100%;gap:8px}.keus{flex:1}.keus .knop{flex:1;padding:12px 6px;font-size:16px}#boek{padding:14px 0 18px}article.blad{padding:22px 18px 32px}.onderaan .knop{flex:1}}
-
-/* de film bij het boek, bewust kleiner dan het boek zelf */
-.bijfilm{display:flex;gap:16px;align-items:center;max-width:520px;margin:22px 0 0;padding:9px 16px 9px 9px;background:#f3efe4;color:var(--inkt);text-decoration:none;font-size:16px;line-height:1.4;box-shadow:0 10px 22px rgba(0,0,0,.42)}
-.bijfilm .bf{position:relative;flex:none;width:150px}.bijfilm img{display:block;width:100%}
-.bijfilm i{position:absolute;left:30%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:var(--rood);box-shadow:0 3px 9px rgba(0,0,0,.5)}
-.bijfilm i::after{content:"";position:absolute;left:15px;top:11px;border:8px solid transparent;border-left:12px solid #fff;border-right:0}
-.bijfilm b{display:block;font:800 25px/1.05 var(--kop);font-stretch:76%;margin-bottom:3px}
-@media(max-width:560px){.bijfilm{gap:13px;padding-right:12px}.bijfilm .bf{width:118px}}
+/* de film, klein naast het label bij de titel, zodat inleiding, zoekveld en boek bij elkaar blijven */
+.filmpje{display:inline-flex;align-items:center;gap:9px;margin:18px 0 0 18px;min-height:44px;vertical-align:middle;color:var(--papier);font:700 clamp(16px,2.4vw,18px) var(--tik);text-decoration:underline;text-underline-offset:4px}
+.filmpje i{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:var(--rood)}
+.filmpje i::after{content:"";position:absolute;left:12px;top:9px;border:6px solid transparent;border-left:9px solid #fff;border-right:0}
+.kop .strook{vertical-align:middle}
+@media(max-width:560px){.filmpje{margin-left:14px;gap:7px}.filmpje span{display:none}}
 
 </style></head><body>
 <nav class="kant" aria-label="hoofdmenu"><div class="wrap"><a class="tab" href="index.html#zijnstra">ZIJNSTRA<small><i>de kant van </i>heit</small></a><a class="tab" href="index.html#jagersma">JAGERSMA<small><i>de kant van </i>mem</small></a><a class="tab" href="boom.html">STAMBOOM<small><i>alle </i>voorouders</small></a><a class="tab aan" href="boek.html" aria-current="page">HET BOEK<small>van <i>pake </i>Wobbe</small></a></div></nav>
-<header class="kop"><div class="wrap"><h1>Het boek van Wobbe</h1><div class="strook">een stukje verleden</div>
+<header class="kop"><div class="wrap"><h1>Het boek van Wobbe</h1><div class="strook">een stukje verleden</div><a class="filmpje" href="https://youtu.be/cwI5mIbsQYY" target="_blank" rel="noopener" aria-label="Bekijk de film Petje af, ruim 7 minuten"><i></i><b>de film<span> Petje af</span></b></a>
 <p class="lead">Wobbe Jagersma schreef in de winter van 1999 op 2000 zijn herinneringen op, voor zijn kinderen en kleinkinderen. Dit zijn zijn eigen bladzijden, in zijn eigen spelling.</p>
 <div class="zoekrij"><div class="zoek"><input id="zoek" type="search" placeholder="Zoek in het boek, bijvoorbeeld stoomtram" autocomplete="off" aria-label="Zoek in het boek"><ul id="uit" hidden></ul></div><button class="knop" id="k-inh" aria-expanded="false">inhoud</button></div>
-<div id="inh" hidden><div><h2>Hoofdstukken</h2><ol id="hfd"></ol></div><div><h2>Wie waar staat</h2><div id="wie"></div></div></div>
-<a class="bijfilm" href="https://youtu.be/cwI5mIbsQYY" target="_blank" rel="noopener"><span class="bf"><img src="beeld/film_still_petje.jpg" alt=""><i></i></span><span class="bt"><b>Petje af</b>De film bij het boek. De jeugd van pake Wobbe in zijn eigen woorden, ruim 7 minuten.</span></a></div></header>
+<div id="inh" hidden><div><h2>Hoofdstukken</h2><ol id="hfd"></ol></div><div><h2>Wie waar staat</h2><div id="wie"></div></div></div></div></header>
 <div class="blader" id="blader"><div class="wrap"><button class="knop" id="terug">&lsaquo; vorige</button><select id="kies" class="knop" aria-label="ga naar bladzijde"></select><button class="knop" id="verder">volgende &rsaquo;</button>
 <div class="lees"><div class="keus" role="group" aria-label="hoe wil je lezen"><button class="knop" id="m-scan">origineel</button><button class="knop" id="m-tekst">leesversie</button></div><div class="maat" role="group" aria-label="grootte"><button class="knop" id="min" aria-label="kleiner" title="kleiner">&minus;</button><button class="knop" id="plus" aria-label="groter" title="groter">+</button></div></div></div></div>
 <main id="boek"></main>
